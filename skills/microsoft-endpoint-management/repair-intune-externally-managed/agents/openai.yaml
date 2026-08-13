@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repair Intune External Management Block"
+  short_description: "Clear confirmed ExternallyManaged enrollment blocks"
+  default_prompt: "Use $repair-intune-externally-managed to audit and safely clear a confirmed Windows Intune ExternallyManaged enrollment blocker."

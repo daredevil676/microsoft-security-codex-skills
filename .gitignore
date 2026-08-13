@@ -1,0 +1,11 @@
+*.csv
+*.json
+*.log
+*.reg
+*.cer
+*.pfx
+*.zip
+evidence/
+backups/
+output/
+outputs/

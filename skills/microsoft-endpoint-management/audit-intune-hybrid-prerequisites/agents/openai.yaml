@@ -1,0 +1,4 @@
+interface:
+  display_name: "Intune and Hybrid Prerequisites"
+  short_description: "Audit prerequisites and route enrollment repairs"
+  default_prompt: "Use $audit-intune-hybrid-prerequisites to collect read-only tenant and endpoint evidence before selecting an Intune or Hybrid Entra repair."

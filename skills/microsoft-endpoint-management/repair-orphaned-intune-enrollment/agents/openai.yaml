@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repair Orphaned Intune Enrollment"
+  short_description: "Repair incomplete local Intune enrollment state"
+  default_prompt: "Use $repair-orphaned-intune-enrollment to diagnose and safely repair an orphaned Windows Intune enrollment."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remediate Hybrid Entra Join"
+  short_description: "Audit and repair failed Hybrid Entra joins"
+  default_prompt: "Use $remediate-hybrid-entra-join to audit and safely repair a failed Hybrid Entra device identity."
