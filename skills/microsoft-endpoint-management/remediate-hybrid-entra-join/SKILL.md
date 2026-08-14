@@ -53,7 +53,7 @@ Use this when `dsregcmd /status` shows `DomainJoined : YES`, `AzureAdJoined : YE
 - Never delete MDM enrollment registry branches, EnterpriseMgmt tasks, or Intune certificates in this workflow.
 - Never force a reboot.
 - Never treat MDM URL presence as proof of Intune enrollment.
-- If DeviceAuthStatus is SUCCESS, route an Intune-only symptom to `$repair-orphaned-intune-enrollment`.
+- If DeviceAuthStatus is SUCCESS, route an Intune-only symptom back through `$audit-intune-hybrid-prerequisites` so stale, orphaned, and `ExternallyManaged` states remain distinct.
 - Keep audit and remediation explicit; require change control and pilot rings.
 
 ## Rollback
