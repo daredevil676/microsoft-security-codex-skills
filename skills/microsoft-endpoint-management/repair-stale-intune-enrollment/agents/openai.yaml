@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repair Stale Intune Enrollment"
+  short_description: "Safely repair correlated stale Windows MDM state"
+  default_prompt: "Use $repair-stale-intune-enrollment to detect and safely repair a correlated stale Windows Intune enrollment, then route any MFA or Conditional Access requirement."
