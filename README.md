@@ -14,6 +14,7 @@ The workflows are designed for security and endpoint-management practitioners us
 | [`remediate-hybrid-entra-join`](skills/microsoft-endpoint-management/remediate-hybrid-entra-join/) | Repair failed Hybrid Entra device identity after exact cloud and AD certificate correlation. | Controlled remediation |
 | [`repair-intune-externally-managed`](skills/microsoft-endpoint-management/repair-intune-externally-managed/) | Correct the proven root-level `ExternallyManaged=1` Intune enrollment blocker. | Minimal registry change |
 | [`repair-orphaned-intune-enrollment`](skills/microsoft-endpoint-management/repair-orphaned-intune-enrollment/) | Remove only a fully correlated orphaned MDM enrollment and trigger re-enrollment. | Targeted cleanup |
+| [`repair-stale-intune-enrollment`](skills/microsoft-endpoint-management/repair-stale-intune-enrollment/) | Repair a correlated `0x8018000A` stale enrollment and route MFA/Conditional Access retry failures. | Targeted cleanup |
 
 ## Infrastructure overview
 
