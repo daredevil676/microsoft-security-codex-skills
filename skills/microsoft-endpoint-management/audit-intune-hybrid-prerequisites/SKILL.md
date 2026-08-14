@@ -5,7 +5,7 @@ description: Run a tenant-neutral, read-only Windows prerequisite audit before r
 
 # Audit Intune and Hybrid Prerequisites
 
-Use `scripts/Get-IntuneHybridPrerequisites.ps1` before any of the three remediation skills. Read [references/routing.md](references/routing.md) when interpreting results.
+Use `scripts/Get-IntuneHybridPrerequisites.ps1` before any remediation skill. Read [references/routing.md](references/routing.md) when interpreting results.
 
 ## What it does
 
@@ -13,7 +13,7 @@ Collect read-only endpoint evidence about Hybrid Entra identity, Intune auto-enr
 
 ## What it is used for
 
-Use this as the first step when a Windows device is missing from Intune, is not checking in, reports an MDM enrollment error, or has a failed Hybrid Entra device identity. It separates identity failures, the `ExternallyManaged` enrollment blocker, possible orphaned MDM state, healthy Hybrid identity requiring cloud-side review, and cases that require manual investigation.
+Use this as the first step when a Windows device is missing from Intune, is not checking in, reports an MDM enrollment error, or has a failed Hybrid Entra device identity. It separates identity failures, the `ExternallyManaged` enrollment blocker, `0x8018000A` stale-enrollment evidence, possible orphaned MDM state, healthy Hybrid identity requiring cloud-side review, and cases that require manual investigation.
 
 ## Infrastructure requirements
 

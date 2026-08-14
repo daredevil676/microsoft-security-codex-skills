@@ -53,4 +53,4 @@ Use this for Windows 10 or Windows 11 clients with healthy Hybrid Entra identity
 - Never run `dsregcmd /leave`.
 - Never treat local registry `EnrollmentType` numbers as Intune Graph `deviceEnrollmentType` enumeration values.
 - Route failed Hybrid identity to `$remediate-hybrid-entra-join`.
-- Route partial GUID-scoped MDM state to `$repair-orphaned-intune-enrollment`.
+- Route missing-core partial GUID state to `$repair-orphaned-intune-enrollment`; route Event 7016/task `0x8018000A` with a core enrollment still present to `$repair-stale-intune-enrollment`.

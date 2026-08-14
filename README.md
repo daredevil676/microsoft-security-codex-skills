@@ -42,6 +42,18 @@ These workflows do not provision Intune, Entra Connect, Active Directory, Group 
 5. Use a tenant-specific change record, output directory, and pilot group.
 6. Verify the documented success conditions before expanding scope.
 
+### Enrollment repair routing
+
+| Observed pattern | Route |
+|---|---|
+| Hybrid identity failed because the Entra device is disabled or deleted | `remediate-hybrid-entra-join` |
+| Root-level `ExternallyManaged=1`, commonly with `0x80180026` | `repair-intune-externally-managed` |
+| Core enrollment is missing while matching tasks or OMADM state survives | `repair-orphaned-intune-enrollment` |
+| Event 7016 or the GPO task reports `2149056522` / `0x8018000A` and one stale enrollment ID remains correlated locally | `repair-stale-intune-enrollment` |
+| Retry reports `0x8018002A` plus `0xCAA2000C` / `AADSTS50076` | Stop cleanup and investigate MFA/Conditional Access using the stale-enrollment skill guidance |
+
+Treat these as separate evidence classes. Never select a cleanup workflow from an error code alone, and never reuse an enrollment GUID or certificate thumbprint from another device.
+
 ## Installing a skill in Codex
 
 Copy the required skill directory into your personal Codex skills directory:
@@ -56,6 +68,12 @@ Restart Codex or begin a new task so it discovers the skill. Invoke it by name, 
 
 ```text
 Use $audit-intune-hybrid-prerequisites to design a read-only Datto audit for this tenant.
+```
+
+After the audit and cloud checks identify the exact `0x8018000A` pattern, invoke the targeted workflow explicitly:
+
+```text
+Use $repair-stale-intune-enrollment to audit this device and prepare an exact-target remediation plan.
 ```
 
 Each skill contains its own `SKILL.md`, references, scripts, and an `EXAMPLES.md` file where appropriate.
