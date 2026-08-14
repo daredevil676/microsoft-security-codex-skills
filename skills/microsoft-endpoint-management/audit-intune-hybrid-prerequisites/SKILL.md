@@ -7,6 +7,24 @@ description: Run a tenant-neutral, read-only Windows prerequisite audit before r
 
 Use `scripts/Get-IntuneHybridPrerequisites.ps1` before any of the three remediation skills. Read [references/routing.md](references/routing.md) when interpreting results.
 
+## What it does
+
+Collect read-only endpoint evidence about Hybrid Entra identity, Intune auto-enrollment policy, local MDM enrollment records, EnterpriseMgmt tasks, MDM certificates, OMADM remnants, relevant event logs, and service connectivity. Classify the observed state and route the device to the correct remediation workflow without changing the endpoint.
+
+## What it is used for
+
+Use this as the first step when a Windows device is missing from Intune, is not checking in, reports an MDM enrollment error, or has a failed Hybrid Entra device identity. It separates identity failures, the `ExternallyManaged` enrollment blocker, possible orphaned MDM state, healthy Hybrid identity requiring cloud-side review, and cases that require manual investigation.
+
+## Infrastructure requirements
+
+- Hybrid Microsoft Entra joined or domain-joined Windows endpoints to assess. Windows Server is detected but is not treated as an Intune client-remediation target.
+- Microsoft Entra ID and, where applicable, Microsoft Intune with automatic MDM enrollment policy.
+- Datto RMM or another authorized mechanism capable of running PowerShell as Local SYSTEM.
+- The verified Microsoft Entra Tenant ID supplied at runtime.
+- Network access to Microsoft identity and device-management endpoints unless connectivity tests are intentionally skipped.
+- A protected, tenant-specific output location for JSON evidence.
+- Intune, Entra, and Active Directory administrative access for the human reviewer to obtain cloud-side evidence that the endpoint cannot prove.
+
 ## Workflow
 
 1. Create a tenant-specific Datto component and supply the verified `ExpectedTenantId` and a non-sensitive customer label.

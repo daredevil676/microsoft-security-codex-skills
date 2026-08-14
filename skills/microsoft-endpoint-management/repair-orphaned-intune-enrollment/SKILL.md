@@ -7,6 +7,25 @@ description: Diagnose and conservatively repair Windows Intune MDM enrollment fa
 
 Keep this workflow separate from Hybrid Entra identity repair. Read [references/decision-model.md](references/decision-model.md) before modifying a device and [references/tenant-profile.md](references/tenant-profile.md) for every new tenant.
 
+## What it does
+
+Correlate one incomplete or orphaned local MDM enrollment across registry locations, EnterpriseMgmt scheduled tasks, OMADM state, certificates, and event evidence. After audit, cloud-record confirmation, backups, and explicit approval, remove only the confirmed enrollment GUID and its confirmed expired certificate, trigger automatic MDM enrollment, and verify creation of new healthy state.
+
+## What it is used for
+
+Use this when Hybrid Entra device identity is healthy but Intune enrollment is locally incomplete: core enrollment records are missing while matching GUID-scoped tasks or OMADM data survives, an associated MDM certificate is expired or invalid, and the tenant has no active Intune managed-device record for the target. Do not use it when `DeviceAuthStatus` is failed.
+
+## Infrastructure requirements
+
+- Hybrid Microsoft Entra joined Windows clients with `DeviceAuthStatus : SUCCESS`.
+- Microsoft Entra ID and Microsoft Intune with valid licensing, MDM scope, discovery URLs, and automatic-enrollment policy.
+- Datto RMM or another authorized mechanism capable of running PowerShell as Local SYSTEM.
+- Intune administrative access to verify that no active managed-device record exists, or to approve its disposition.
+- Exact target evidence: computer name, Tenant ID, orphaned enrollment GUID, and correlated expired or invalid MDM certificate thumbprint.
+- Access to local Enrollments and OMADM registry branches, EnterpriseMgmt scheduled tasks, LocalMachine certificates, MDM event logs, and SCCM or co-management state where present.
+- A protected tenant-specific location for registry exports, task XML, certificate metadata, and `dsregcmd` evidence.
+- Approved change control and a pilot device before using remediation mode and both confirmation switches.
+
 ## Workflow
 
 1. Confirm DomainJoined YES, AzureAdJoined YES, expected tenant, and DeviceAuthStatus SUCCESS.

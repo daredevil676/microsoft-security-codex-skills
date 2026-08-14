@@ -15,6 +15,23 @@ The workflows are designed for security and endpoint-management practitioners us
 | [`repair-intune-externally-managed`](skills/microsoft-endpoint-management/repair-intune-externally-managed/) | Correct the proven root-level `ExternallyManaged=1` Intune enrollment blocker. | Minimal registry change |
 | [`repair-orphaned-intune-enrollment`](skills/microsoft-endpoint-management/repair-orphaned-intune-enrollment/) | Remove only a fully correlated orphaned MDM enrollment and trigger re-enrollment. | Targeted cleanup |
 
+## Infrastructure overview
+
+These skills are intended for a Microsoft-managed Windows environment with:
+
+- Microsoft Entra ID and Microsoft Intune.
+- Hybrid Microsoft Entra joined Windows 10 or Windows 11 endpoints.
+- On-premises Active Directory Domain Services and Microsoft Entra Connect when Hybrid Join repair is required.
+- An Intune automatic-enrollment policy, normally delivered through Group Policy.
+- A remote monitoring and management platform such as Datto RMM that can run PowerShell as Local SYSTEM.
+- A secured administrative workstation or management server for Active Directory changes.
+- Tenant-specific evidence, backup, and output locations protected as operational security data.
+- Appropriate Entra, Intune, Active Directory, RMM, and change-management permissions.
+
+Not every skill needs every component. The read-only prerequisite audit runs on the endpoint and helps identify which additional cloud or on-premises infrastructure must be checked. Each `SKILL.md` lists its exact requirements.
+
+These workflows do not provision Intune, Entra Connect, Active Directory, Group Policy, or Datto RMM. They audit and repair enrollment or identity state in infrastructure that is already deployed and under authorized administration.
+
 ## Recommended sequence
 
 1. Start with `audit-intune-hybrid-prerequisites`.

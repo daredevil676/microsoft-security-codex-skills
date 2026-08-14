@@ -7,6 +7,26 @@ description: Audit and conservatively remediate domain-joined Windows devices wh
 
 Use an audit-first, two-stage workflow. Read [references/decision-model.md](references/decision-model.md) before proposing changes and [references/tenant-profile.md](references/tenant-profile.md) when starting work for any tenant.
 
+## What it does
+
+Identify domain-joined Windows devices whose Hybrid Entra registration points to a disabled or deleted Entra device object. Correlate the failed endpoint Device ID to exactly one certificate value on the matching on-premises AD computer object, back up and remove only that value, generate an approval manifest, and then perform a controlled endpoint re-registration.
+
+## What it is used for
+
+Use this when `dsregcmd /status` shows `DomainJoined : YES`, `AzureAdJoined : YES`, and `DeviceAuthStatus : FAILED` because the Entra device is disabled or deleted. It repairs the Hybrid Entra identity trust path; it is not an Intune-only enrollment cleanup workflow.
+
+## Infrastructure requirements
+
+- Domain-joined Windows endpoints intended to use Hybrid Microsoft Entra Join.
+- On-premises Active Directory Domain Services with access to the computer objects and their multivalued `userCertificate` attributes.
+- Microsoft Entra ID containing the synchronized device objects.
+- Microsoft Entra Connect configured and operating for the target AD scope.
+- Datto RMM or another authorized Local SYSTEM execution channel for endpoint discovery and repair.
+- One designated, secured management host or writable domain controller with the Active Directory PowerShell module for centralized certificate cleanup.
+- A verified Tenant ID, AD DNS domain, computer OU search base, pinned writable DC, and Entra Connect operational owner.
+- Tenant-separated evidence, certificate backups, approval manifests, SHA-256 hashes, change tickets, and pilot rings.
+- Authorized AD and Entra administrators able to confirm object state, approve the change, and monitor synchronization.
+
 ## Workflow
 
 1. Run `scripts/Get-HybridJoinEvidence.ps1` through Datto on endpoints.
