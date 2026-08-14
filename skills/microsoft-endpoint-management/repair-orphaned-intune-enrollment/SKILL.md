@@ -47,6 +47,7 @@ Use this when Hybrid Entra device identity is healthy but Intune enrollment is l
 - Preserve `WMI_Bridge_SCCM_Server` records unless a separate co-management plan explicitly authorizes changes.
 - Do not assume every `EnrollmentType=1` root is stale.
 - Do not repeat cleanup after a pending result; inspect Event ID 76, licensing, MDM scope, Conditional Access, and sign-in requirements.
+- If Event 7016 or the GPO task reports `2149056522` / `0x8018000A` while a core enrollment remains present, route to `$repair-stale-intune-enrollment` instead of treating it as the missing-core orphan pattern.
 - Never force a reboot.
 
 ## Cross-tenant use
