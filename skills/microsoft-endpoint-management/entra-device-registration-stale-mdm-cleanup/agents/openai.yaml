@@ -1,0 +1,4 @@
+interface:
+  display_name: "Entra device registration stale MDM cleanup skill"
+  short_description: "Clean stale migrated-device MDM state while preserving healthy Entra registration"
+  default_prompt: "Use $entra-device-registration-stale-mdm-cleanup to safely detect and clean stale local Intune/MDM enrollment state while preserving healthy current-tenant enrollment and Hybrid Microsoft Entra device registration."
