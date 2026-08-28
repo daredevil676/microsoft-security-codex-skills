@@ -1,6 +1,6 @@
 # Microsoft Security Codex Skills
 
-A public library of audit-first Codex skills and PowerShell tooling for Microsoft Intune and Hybrid Microsoft Entra Join operations in managed Windows estates.
+A public library of audit-first Codex skills and PowerShell tooling for Microsoft Intune and Hybrid Microsoft Entra Join operations in managed Windows estates. Helps resolve enrolment issues on devices migrated from previous Intune/hybrid tenants into another Intune tenant.
 
 The workflows are designed for security and endpoint-management practitioners using controlled change processes, tenant isolation, pilot rings, and remote monitoring and management platforms such as Datto RMM.
 
